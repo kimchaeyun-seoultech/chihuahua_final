@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<title></title>
+	<style>
+		@font-face {
+    font-family: 'SpokaHanSansNeo';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2108@1.1/SpoqaHanSansNeo-Medium.woff') format('woff');
+    font-display: swap;}
+    @font-face {
+    font-family: 'BookkMyungjo';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2302@1.0/BookkMyungjo-Bd.woff2') format('woff2');font-weight: 700;font-display: swap;}
+
+		*{margin:0; padding:0;font-family: 'SpokaHanSansNeo'}
+
+       header{position:fixed; top:0; left: 0; width:100%; z-index:1000;background:linear-gradient(to bottom, rgba(255, 255, 255, 1)0%, rgba(255, 255, 255, 0)100%);backdrop-filter: blur(8px);}
+
+       main{padding-top: 300px; width: 100%;}
+       html{scroll-behavior: smooth;}
+
+       .container{width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; padding: 30px 0;}
+
+       .logo{font-size: 1.2rem; font-weight: 900; line-height: 1.2;}
+
+       .section1_intro{display: flex;justify-content: center;align-items: center; width: 100%; padding: 50px 0;}
+
+       .intro_text{width: 550px; text-align: right; padding-right: 60px;}
+
+       .intro_text h1{font-size: 4rem; font-weight: 900; margin-bottom: 20px; white-space: nowrap;}
+
+       .intro_text p{font-size: 1.1rem; color: #888; font-weight: 500; margin-bottom: 5px;}
+
+       .gif_image img{width: 550px; height: auto;}
+
+       .section2_black{background: linear-gradient(to bottom, #fff 0%,#000 30%, #000 100%); color: #fff; padding: 150px 0; text-align: center;}
+
+       .mid_text{font-size: 1.5rem; margin-bottom: 20px;  margin-top: 150px; margin-bottom: 250px; color: black;}
+
+       .big_text{font-size: 5rem; font-weight: 900; margin-bottom:50px;}
+
+       .main_chihuahua{width: 500px; height: auto; margin-bottom: 100px;}
+
+       @keyframes scroll {0%{transform: translateX(0);}100%{transform: translateX(calc(-350px * 8));}}
+
+       .meme_text{ width:100%; padding: 300px 0; text-align: center; color: #FFF; white-space: nowrap;
+       	background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),url(background.jpg) fixed center/cover;}
+
+       .desc_container p{font-size: 3.5rem; line-height: 1.8; font-weight: 100; letter-spacing: -0.02em;}
+
+       .warning_section{width: 100%; padding: 600px 0; display: flex; justify-content: center; align-items: center; background: linear-gradient(to top, #fff 0%,#000 30%, #000 100%); padding-bottom: 800px;}
+
+       .warning_text{font-family: 'BookkMyungjo';font-size: 4rem; font-weight: 900; color: #ff0000;white-space: nowrap; opacity: 0;transform: translateY(50px);transition: all 1.2s ease-out;}
+
+       .warning_text.active {opacity: 1;transform: translateY(0);}
+
+       .title{width: 100%; background-color:#fff; display: flex; justify-content: center;}
+
+       .title img{width: 1100px; height: auto;}
+
+       .hardware_section {width: 100%;
+           background-color: #fff;
+           padding: 250px 0 150px 0;}
+
+        .container_hardware{width: 1100px; margin: 0 auto; display: flex; flex-direction: column;gap: 60px;}
+
+        .hardware_header{display: flex; justify-content: space-between; align-items: flex-end;}
+
+        .header_left .about_red{font-size: 5rem; font-weight: 900; color: #ff0000; line-height: 1; display: block;}
+
+        .header_left .title_black{font-size: 5.5rem; font-weight: 900; color: #000; line-height: 1.1; margin-top: -10px;}
+
+        .header_right .number_big{font-size: 8rem; font-weight: 900; color: #ff9999; line-height: 1;}
+
+        .card_grid{display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px;}
+
+        .card{background-color: #fff; border: 1.5px solid #000; border-radius: 40px; padding: 40px; display: flex; flex-direction: column;
+            position: relative; aspect-ratio: 1 / 1.3; transition: 0.3s ease; overflow: hidden; text-decoration: none; color: #000}
+
+        a.card:hover{transform: translateY(-10px); border-color: #ff0000;}
+
+        a.card:hover img{opacity: 0.7;}
+
+        .card .card_num{position: absolute; top: 35px; left: 35px; font-size: 2.2rem; font-weight: 300; color: #000; z-index: 10;}
+
+        .card_img_wrap{flex-grow: 1; width: 100%; display: flex; justify-content: center; align-items: center; margin-top: 20px; height: 60%;}
+
+        .card_img_wrap img {max-width: 100%; max-height: 100%; object-fit: contain;}
+
+        .card .card_desc{font-size: 1.5rem; font-weight: 900; color: #000; text-align: center; margin-top: 20px;}
+
+       .chihuahua_scroll_section {width: 100%;height: 500vh;background-color: #fff;position: relative; }
+
+       .sticky_wrapper {position: sticky;top: 0;left: 0;width: 100%;height: 100vh;display: flex;justify-content: center;align-items: center;overflow: hidden;}
+
+       .img_box, .text_box {position: absolute;width: 1000px;display: flex;justify-content: space-between;align-items: center;}
+
+       .step_img {position: absolute;right: 0;width: 500px;height: auto;
+    opacity: 0;transition: opacity 0.5s ease-in-out;z-index: 1;}
+
+    .step_text { position: absolute;left: 0;width: 600px;font-size: 6rem;font-weight: 900;line-height: 1.3;color: #000;opacity: 0;transition: opacity 0.5s ease-in-out;z-index: 2;}
+    #text2 { color: #ff0000; }
+    .step_img.active, .step_text.active {
+    opacity: 1;}
+
+    .video_layer {position: absolute;top: 0;left: 0;width: 100%;height: 100vh;overflow: hidden;clip-path: inset(100% 0 0 0);background-color: #fff;}
+
+#layer_1 { z-index: 31; }
+#layer_2 { z-index: 32; }
+#layer_3 { z-index: 33; }
+
+    .bg_video {position: absolute;top: 50%;left: 50%;transform: translate(-50%, -50%);min-width: 100%;min-height: 100%; object-fit: cover;}
+
+    .info_sub_section {visibility: hidden;position: absolute;
+    top: 0;left: 0;width: 100%;height: 100vh;display: flex;align-items: center;padding-left: 10%;opacity: 0;transition: opacity 0.5s ease;}
+
+    .info_sub_section.active {opacity: 1; visibility: visible;}
+
+    .video_overlay_text {position: absolute;top: 50%;left: 10%;transform: translateY(-50%);color: #fff;z-index: 2;}
+
+    .video_overlay_text h3 {font-size: 4.5rem;font-weight: 900;margin-bottom: 20px;text-shadow: 2px 2px 10px rgba(0,0,0,0.5);}
+
+    .video_overlay_text p {font-size: 1.5rem;line-height: 1.6;max-width: 500px;}
+
+    .checklist_section { width: 100%; padding: 150px 0; background-color: #fff; }
+.checklist_container { width: 900px; margin: 0 auto; text-align: center; }
+
+.checklist_intro { width: 1100px; margin: 0 auto 60px; text-align: left; margin-bottom:120px; }
+.checklist_intro p { font-size: 1.5rem; color: #ff0000; font-weight: 900; margin-bottom: 10px; }
+.checklist_intro h2 { font-size: 4rem; font-weight: 900; color: #000; }
+
+
+.checklist_header_new {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 4px solid #ff0000;
+    padding-bottom: 15px;
+    margin-bottom: 0px;
+}
+.main_title { font-size: 6rem; font-weight: 900; color: #ff0000; line-height: 1; }
+.sub_title { font-size: 1.5rem; font-weight: 700; color: #000; text-transform: uppercase; }
+
+.check_list_wrapper { border-top: 2px solid #ff0000; text-align: left; }
+.check_item { display: flex; align-items: center; padding: 25px 0; border-bottom: 1px solid #ff9999; cursor: pointer; transition: 0.3s; }
+.check_item:hover { background-color: #fffafa; }
+
+.chihuahua_check { display: none; }
+.custom_checkbox { width: 35px; height: 35px; border: 2px solid #ff0000; margin-right: 30px; position: relative; flex-shrink: 0; }
+.chihuahua_check:checked + .custom_checkbox::after { content: '✔'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #ff0000; font-size: 25px; }
+
+.check_text { display: flex; align-items: center; width: 100%; }
+.tag { font-weight: 900; width: 120px; color: #000; font-size: 1.2rem; }
+.check_text p { font-size: 1.1rem; color: #333; }
+
+.result_btn { margin-top: 60px; padding: 20px 80px; background-color: #ff0000; color: #fff; border: none; font-size: 1.5rem; font-weight: 900; cursor: pointer; border-radius: 50px; transition: 0.3s; }
+.result_btn:hover { background-color: #000; transform: scale(1.05); }
+
+/* 모달 스타일 */
+.modal { display: none; position: fixed; z-index: 9999; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.8); }
+.modal_content { position: relative; background-color: #fff; margin: 15% auto; padding: 50px; width: 500px; text-align: center; border-radius: 20px; border: 5px solid #ff0000; }
+.warning_icon { font-size: 4rem; margin-bottom: 20px; }
+#result_title { font-size: 2rem; font-weight: 900; color: #000; margin-bottom: 15px; }
+#result_desc { font-size: 1.2rem; line-height: 1.5; color: #666; }
+.close_btn { position: absolute; top: 20px; right: 30px; font-size: 30px; cursor: pointer; }
+
+       nav ul{display:flex; list-style:none; gap:40px; font-size: 1.2rem; font-weight: 700;}
+
+       nav ul li a{text-decoration: none;color: #000; transition: 0.3s ease;}
+
+       nav ul li a:hover{color:#ff0000; transform: translateY(-5px);}
+    
+	</style>
+</head>
+<body>
+    <header>
+    	<div class="container">
+    	<div class="logo">
+    		How<br>To<br>Train<br>CHIHUAHUA
+    	</div>
+    	<nav>
+    		<ul>
+    			<li><a href="#hardware">About</a></li>
+    			<li><a href="#guideline">Guideline</a></li>
+    			<li><a href="#checklist">Checklist</a></li>
+    		</ul>
+    	</nav>
+    </header>
+    <main>
+    	<section class="section1_intro">
+    		<div class="intro_text">
+    			<h1>이 짤을 아시나요?</h1>
+    			<p>개를 쓰다듬는 건...</p>
+    			<p>세상에서 가장 편안한 휴식이에요.</p>
+    		</div>
+    		<div class="gif_image">
+    			<img src="Relax chihuahua.gif">
+    		</div>
+    	</section>
+    	<section class="section2_black">
+    		<div class="black_container">
+    			<p class="mid_text">그럼..</p>
+    			<h2 class="big_text">치와와는 아시나요?</h2>
+    			<img src="title_chihuahua.png" class="main_chihuahua">
+    		</div>
+    	</section>
+    	<section class="meme_text">
+    		<div class="desc_container">
+    			<p>수많은 밈(meme)으로 알려진 치와와라는 견종,
+    			<br>단지 화면 너머로 전해진 편린만으로 입양이라는
+    		    <br>거대한 운명을 선택하는 것은 당신의 삶에 유예 없는
+    		    <br>모험을 던지는 일과 같습니다.</p>
+    		</div>
+    	</section>
+    	<section class="warning_section">
+    		<h3 class="warning_text">당신은 감당할 준비가 되었는가.</h3> 
+    	</section>
+    	<section class="title">
+    			<img src="main.jpg">
+    	</section>
+
+        <section id="hardware" class="hardware_section">
+    <div class="container_hardware">
+        <div class="hardware_header">
+            <div class="header_left">
+                <span class="about_red">About</span>
+                <h2 class="title_black">Hardware</h2>
+            </div>
+            <div class="header_right">
+            </div>
+        </div>
+       <div class="card_grid">
+    <a href="detail_01.html" class="card">
+        <div class="card_num">01</div>
+        <div class="card_img_wrap">
+            <img src="hardware1.png" alt="초소형">
+        </div>
+        <p class="card_desc">초소형견</p>
+    </a> <a href="detail_02.html" class="card"> <div class="card_num">02</div>
+        <div class="card_img_wrap">
+            <img src="hardware2.png" alt="애플헤드">
+        </div>
+        <p class="card_desc">애플헤드</p>
+    </a>
+
+    <a href="detail_03.html" class="card">
+        <div class="card_num">03</div>
+        <div class="card_img_wrap">
+            <img src="hardware3.png" alt="튀어나온 눈">
+        </div>
+        <p class="card_desc">튀어나온 눈</p>
+     </a>
+     </div>
+     </section>
+
+<section id="software" class="hardware_section"> 
+    <div class="container_hardware">
+        <div class="hardware_header">
+            <div class="header_left">
+                <span class="about_red">About</span>
+                <h2 class="title_black">Software</h2>
+            </div>
+            <div class="header_right">
+            </div>
+        </div>
+        <div class="card_grid">
+            <a href="detail_04.html" class="card">
+                <div class="card_num">01</div>
+                <div class="card_img_wrap">
+                    <img src="software1.png" alt="용맹함">
+                </div>
+                <p class="card_desc">용맹함</p>
+            </a>
+
+            <a href="detail_05.html" class="card">
+                <div class="card_num">02</div>
+                <div class="card_img_wrap">
+                    <img src="software2.png" alt="질투심">
+                </div>
+                <p class="card_desc">질투심</p>
+            </a>
+
+            <a href="detail_06.html" class="card">
+                <div class="card_num">03</div>
+                <div class="card_img_wrap">
+                    <img src="software3.png" alt="분노">
+                </div>
+                <p class="card_desc">분노</p>
+            </a>
+        </div>
+    </div>
+</section>
+   <section id="guideline" class="chihuahua_scroll_section">
+    <div class="sticky_wrapper">
+        <div class="img_box">
+            <img src="ridnt.png" class="step_img active" id="img_ridnt" alt="얌전한 치와와">
+            <img src="ridnt_2.png" class="step_img" id="img_ridnt_2" alt="고개 갸웃 치와와">
+        </div>
+        <div class="text_box">
+            <h2 class="step_text active" id="text1">그래서...</h2>
+            <h2 class="step_text" id="text2">어떻게<br>키우라는 거야?</h2>
+        </div>
+
+        <div class="video_layer" id="layer_1">
+            <video autoplay muted loop playsinline class="bg_video"><source src="walking.mp4" type="video/mp4"></video>
+            <div class="video_overlay_text">
+                <h3>산책의 재정의</h3>
+                <p><br>산책은 짧고 굵게, 15분 내외를 권장합니다.<br>초소형견에게 긴 산책은 독이 됩니다.</p>
+            </div>
+        </div>
+
+        <div class="video_layer" id="layer_2">
+            <video autoplay muted loop playsinline class="bg_video"><source src="treat.mp4" type="video/mp4"></video>
+            <div class="video_overlay_text">
+                <h3>사회화 훈련</h3>
+                <p><br>낯선 것에 좋은 인식을 심어주는 것이 중요합니다.<br>낯선 소리, 사람을 마주할 때 확실한 보상을 주세요.</p>
+            </div>
+        </div>
+
+        <div class="video_layer" id="layer_3">
+            <video autoplay muted loop playsinline class="bg_video"><source src="angry.mp4" type="video/mp4"></video>
+            <div class="video_overlay_text">
+                <h3>리더십 세우기</h3>
+                <p><br>귀여운 외모에 속지 말고 단호함을 보여주세요.<br>되는 것, 안 되는 것에 대한 규칙은 확실하게.</p>
+            </div>
+        </div>
+    </div>
+</section>
+<section id="checklist" class="checklist_section">
+    <div class="checklist_intro">
+        <p>당신은 감당할 수 있습니까?</p>
+        <h2>준비가 되었는지 확인해보세요!</h2>
+    </div>
+
+    <div class="checklist_container">
+        <div class="checklist_header_new">
+            <h1 class="main_title">CHECKLIST</h1>
+            <span class="sub_title">for chihuahua owner</span>
+        </div>
+
+        <div class="check_list_wrapper">
+            <label class="check_item">
+                <input type="checkbox" class="chihuahua_check">
+                <span class="custom_checkbox"></span>
+                <div class="check_text">
+                    <span class="tag">핸들링</span>
+                    <p>몸집이 작아 부상 위험이 큼을 인지하고 항상 발밑을 확인한다.</p>
+                </div>
+            </label>
+
+            <label class="check_item">
+                <input type="checkbox" class="chihuahua_check">
+                <span class="custom_checkbox"></span>
+                <div class="check_text">
+                    <span class="tag">점프금지</span>
+                    <p>슬개골 탈구 예방을 위해 소파나 침대에 전용 계단을 설치했다.</p>
+                </div>
+            </label>
+
+            <label class="check_item">
+                <input type="checkbox" class="chihuahua_check">
+                <span class="custom_checkbox"></span>
+                <div class="check_text">
+                    <span class="tag">온도관리</span>
+                    <p>추위를 많이 타는 치와와를 위해 계절에 맞 겉옷을 구비하고 있다.</p>
+                </div>
+            </label>
+
+            <label class="check_item">
+                <input type="checkbox" class="chihuahua_check">
+                <span class="custom_checkbox"></span>
+                <div class="check_text">
+                    <span class="tag">치아관리</span>
+                    <p>부정교합이나 유치 잔존 가능성을 알고 정기 검진을 받는다.</p>
+                </div>
+            </label>
+
+            <label class="check_item">
+                <input type="checkbox" class="chihuahua_check">
+                <span class="custom_checkbox"></span>
+                <div class="check_text">
+                    <span class="tag">분노조절</span>
+                    <p>흥분하거나 짖을 때 억지로 만지지 않고 진정될 때까지 기다려준다.</p>
+                </div>
+            </label>
+
+            <label class="check_item">
+                <input type="checkbox" class="chihuahua_check">
+                <span class="custom_checkbox"></span>
+                <div class="check_text">
+                    <span class="tag">주위경계</span>
+                    <p>자신보다 큰 개에게도 덤비는 습성을 이해하고 산책 시 긴장을 늦추지 않는다.</p>
+                </div>
+            </label>
+
+            <label class="check_item">
+                <input type="checkbox" class="chihuahua_check">
+                <span class="custom_checkbox"></span>
+                <div class="check_text">
+                    <span class="tag">사회화</span>
+                    <p>낯선 소리나 사람에게 예민하므로 간식을 활용해 긍정적 인식을 심어준다.</p>
+                </div>
+            </label>
+
+            <label class="check_item">
+                <input type="checkbox" class="chihuahua_check">
+                <span class="custom_checkbox"></span>
+                <div class="check_text">
+                    <span class="tag">식단관리</span>
+                    <p>작은 체구라 비만이 치명적이므로 철저하게 식사량을 제한한다.</p>
+                </div>
+            </label>
+
+            <label class="check_item">
+                <input type="checkbox" class="chihuahua_check">
+                <span class="custom_checkbox"></span>
+                <div class="check_text">
+                    <span class="tag">산책강도</span>
+                    <p>장시간 무리한 산책보다 15분 내외의 짧고 잦은 산책이 좋음을 안다.</p>
+                </div>
+            </label>
+
+            <label class="check_item">
+                <input type="checkbox" class="chihuahua_check">
+                <span class="custom_checkbox"></span>
+                <div class="check_text">
+                    <span class="tag">인내심</span>
+                    <p>치와와의 까다로운 성격까지 사랑하며 끝까지 책임질 준비가 되어있다.</p>
+                </div>
+            </label>
+        </div>
+
+        <button class="result_btn" onclick="showResult()">결과 보기</button>
+    </div>
+</section>
+
+<div id="resultModal" class="modal">
+    <div class="modal_content">
+        <span class="close_btn" onclick="closeModal()">&times;</span>
+        <div class="warning_icon">⚠️</div>
+        <h2 id="result_title">결과 확인 중...</h2>
+        <p id="result_desc"></p>
+    </div>
+</div>
+    </main>
+    <script>
+        const observerOptions = {
+            threshold: 0.2
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        const warningText = document.querySelector('.warning_text');
+        observer.observe(warningText);
+    </script>
+    <script>
+    window.addEventListener('scroll', () => {
+    const section = document.querySelector('.chihuahua_scroll_section');
+    
+    const img1 = document.getElementById('img_ridnt');
+    const img2 = document.getElementById('img_ridnt_2');
+    const text1 = document.getElementById('text1');
+    const text2 = document.getElementById('text2');
+
+    if (!section || !img1 || !img2) return
+
+    const sectionTop = section.offsetTop;
+    const sectionHeight = section.offsetHeight;
+    const windowHeight = window.innerHeight;
+    const scrolled = window.scrollY;
+
+    
+    const scrollFraction = (scrolled - sectionTop) / (sectionHeight - windowHeight);
+
+
+    if (scrollFraction <= 0) {
+        img1.classList.add('active');
+        img2.classList.remove('active');
+        text1.classList.add('active');
+        text2.classList.remove('active');
+    } else if (scrollFraction > 0 && scrollFraction < 0.5) {
+        img1.classList.add('active');
+        img2.classList.remove('active');
+        text1.classList.add('active');
+        text2.classList.remove('active');
+    } else if (scrollFraction >= 0.5 && scrollFraction <= 1) {
+        img1.classList.remove('active');
+        img2.classList.add('active');
+        text1.classList.remove('active');
+        text2.classList.add('active');
+    }
+});
+   window.addEventListener('scroll', () => {
+    const section = document.querySelector('.chihuahua_scroll_section');
+    if (!section) return;
+
+    const img1 = document.getElementById('img_ridnt');
+    const img2 = document.getElementById('img_ridnt_2');
+    const text1 = document.getElementById('text1');
+    const text2 = document.getElementById('text2');
+    const layers = [
+        document.getElementById('layer_1'),
+        document.getElementById('layer_2'),
+        document.getElementById('layer_3')
+    ];
+
+    const sectionTop = section.offsetTop;
+    const sectionHeight = section.offsetHeight;
+    const windowHeight = window.innerHeight;
+    const scrolled = window.scrollY;
+    const totalScroll = (scrolled - sectionTop) / (sectionHeight - windowHeight);
+
+
+    if (totalScroll < 0.2) {
+        img1.classList.add('active'); img2.classList.remove('active');
+        text1.classList.add('active'); text2.classList.remove('active');
+    } else if (totalScroll < 0.4) {
+        img1.classList.remove('active'); img2.classList.add('active');
+        text1.classList.remove('active'); text2.classList.add('active');
+    }
+
+    const start = 0.4;
+    const end = 1.0;
+    const step = (end - start) / layers.length;
+
+    layers.forEach((layer, idx) => {
+        if (!layer) return; 
+        const layerStart = start + (step * idx);
+        const layerEnd = start + (step * (idx + 1));
+        
+        let progress = (totalScroll - layerStart) / (layerEnd - layerStart);
+        progress = Math.min(Math.max(progress, 0), 1);
+        
+        const revealPercent = 100 - (progress * 100);
+        layer.style.clipPath = `inset(${revealPercent}% 0 0 0)`;
+    });
+});
+   function showResult() {
+    const checkedCount = document.querySelectorAll('.chihuahua_check:checked').length;
+    const modal = document.getElementById('resultModal');
+    const title = document.getElementById('result_title');
+    const desc = document.getElementById('result_desc');
+
+    let resultTitle = "";
+    let resultDesc = "";
+
+    if (checkedCount >= 8) {
+        resultTitle = "완벽한 치와와 집사!";
+        resultDesc = "치와와의 하드웨어와 소프트웨어를 모두 완벽하게 이해하고 계시군요! 당신은 치와와의 분노까지 사랑할 수 있는 준비된 집사입니다.";
+    } else if (checkedCount >= 4) {
+        resultTitle = "조금 더 힘내보세요!";
+        resultDesc = "치와와를 사랑하는 마음은 충분하지만, 아직 보완해야 할 지식들이 보여요. 가이드라인 섹션을 다시 한번 정독해볼까요?";
+    } else {
+        resultTitle = "공부부터 해보는 게 어떨까요?";
+        resultDesc = "치와와는 아주 섬세한 견종입니다. 밈으로만 보던 모습과는 아주 다르니, 입양 전에 치와와의 특성에 대해 깊이 있는 공부가 필요해 보여요.";
+    }
+
+    title.innerText = resultTitle;
+    desc.innerText = resultDesc;
+    modal.style.display = "block";
+}
+
+function closeModal() {
+    document.getElementById('resultModal').style.display = "none";
+}
+
+
+window.onclick = function(event) {
+    const modal = document.getElementById('resultModal');
+    if (event.target == modal) {
+        modal.style.display = "none";
+    }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<title>Software Detail - 01 용맹함</title>
+	<style>
+		@font-face {
+            font-family: 'SpokaHanSansNeo';
+            src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2108@1.1/SpoqaHanSansNeo-Medium.woff') format('woff');
+            font-display: swap;}
+
+        *{margin: 0; padding: 0; box-sizing: border-box;}
+
+        .detail_wrapper{width: 100%; min-height: 100vh; background: linear-gradient(to bottom, #000 0%, #000 50%, #fff 100%); display: flex; justify-content: center; align-items: center; position: relative; padding: 100px 0;}
+
+        .content_inner{width: 1100px; display: flex; justify-content: space-between; align-items: flex-end; position: relative;}
+
+        .content_box{position: relative; z-index: 10; width: 550px; margin-bottom: 90px;}
+
+        .main_title{font-size: 4.5rem; font-weight: 900; margin-bottom: 40px; letter-spacing: -0.03em; color: #fff; line-height: 1.2;}
+
+        .sub_desc{font-size: 1.3rem; line-height: 1.7; font-weight: 500; color: #eee; word-break: keep-all;}
+
+        .image_section{width: 500px; z-index: 5; position:relative;margin-left: -150px;}
+
+        .image_section img{width: 90%; height: auto; display: block;}
+
+        .webtoon_section{width: 100%; background-color: #fff; display: flex; flex-direction: column; align-items: center; padding-bottom: 200px;} 
+
+        .webtoon_section img{width: 1100px; height: auto; display: block;}
+
+       .back_btn_container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    background-color: #fff;
+    padding-bottom: 80px;
+}
+
+.back_btn { 
+    display: inline-block;
+    color: #000; 
+    text-decoration: none; 
+    font-weight: 700; 
+    border: 2px solid #000; 
+    padding: 15px 40px; 
+    border-radius: 40px; 
+    transition: 0.3s; 
+    font-family: 'SpokaHanSansNeo'; 
+    font-size: 1.2rem;
+}
+.back_btn:hover { background: #000; color: #fff; }
+	</style>
+</head>
+<body>
+    <div class="detail_wrapper">
+        <div class="content_inner">
+
+            <div class="content_box">
+                 <h1 class="main_title">세상에서 가장<br>작은 전사</h1>
+                <p class="sub_desc">
+                    '작은 고추가 맵다'는 말의 살아있는 증거.<br>
+                    평균 체중 2kg 남짓한 작은 몸이지만 '후퇴'란 없다.<br>
+                    자신보다 수십 배 큰 대형견 앞에서도 기죽지 않고 당당히 맞서는<br>
+                    치와와의 용맹함은 때로 무모해 보일 만큼 압도적이다.
+                </p>
+            </div>
+
+            <div class="image_section">
+                <img src="title_chihuahua.png" alt="Hardware Image">
+            </div>
+        </div> </div> <section class="webtoon_section">
+        <img src="webtoon4.png" alt="Webtoon Image">
+        <div class="back_btn_container">
+        <a href="index.html#software" class="back_btn">< BACK</a>
+    </div>
+    </section>
+</body>
+</html>

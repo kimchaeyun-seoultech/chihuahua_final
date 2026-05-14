@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<title>Hardware Detail - 02 애플헤드</title>
+	<style>
+		@font-face {
+            font-family: 'SpokaHanSansNeo';
+            src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2108@1.1/SpoqaHanSansNeo-Medium.woff') format('woff');
+            font-display: swap;}
+
+        *{margin: 0; padding: 0; box-sizing: border-box;}
+
+        .detail_wrapper{width: 100%; min-height: 100vh; background: linear-gradient(to bottom, #000 0%, #000 50%, #fff 100%); display: flex; justify-content: center; align-items: center; position: relative; padding: 100px 0;}
+
+        .content_inner{width: 1100px; display: flex; justify-content: space-between; align-items: flex-end; position: relative;}
+
+        .content_box{position: relative; z-index: 10; width: 550px; margin-bottom: 90px;}
+
+        .main_title{font-size: 4.5rem; font-weight: 900; margin-bottom: 40px; letter-spacing: -0.03em; color: #fff; line-height: 1.2;}
+
+        .sub_desc{font-size: 1.3rem; line-height: 1.7; font-weight: 500; color: #eee; word-break: keep-all;}
+
+        .image_section{width: 500px; z-index: 5; position:relative;margin-left: -150px;}
+
+        .image_section img{width: 100%; height: auto; display: block;}
+
+        .webtoon_section{width: 100%; background-color: #fff; display: flex; flex-direction: column; align-items: center; padding-bottom: 200px;} 
+
+        .webtoon_section img{width: 1100px; height: auto; display: block;}
+
+       .back_btn_container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    background-color: #fff;
+    padding-bottom: 80px;
+}
+
+.back_btn { 
+    display: inline-block;
+    color: #000; 
+    text-decoration: none; 
+    font-weight: 700; 
+    border: 2px solid #000; 
+    padding: 15px 40px; 
+    border-radius: 40px; 
+    transition: 0.3s; 
+    font-family: 'SpokaHanSansNeo'; 
+    font-size: 1.2rem;
+}
+.back_btn:hover { background: #000; color: #fff; }
+	</style>
+</head>
+<body>
+    <div class="detail_wrapper">
+        <div class="content_inner">
+
+            <div class="content_box">
+
+                <h1 class="main_title">사과를 닮은<br>독보적인 두상</h1>
+                <p class="sub_desc">
+                    치와와의 가장 큰 외형적 특징은 사과처럼<br>
+                    둥글고 예쁘게 솟아오른 이마, 즉 애플돔(Apple Dome)'이다.<br>
+                    이는 단순히 귀여운 외모를 완성하는 요소를 넘어,<br>
+                    타 견종과 치와와를 구분 짓는 핵심 기준이라고 할 수 있다.
+                </p>
+            </div>
+
+            <div class="image_section">
+                <img src="applehead.png" alt="Hardware Image">
+            </div>
+        </div> </div> <section class="webtoon_section">
+        <img src="webtoon2.png" alt="Webtoon Image">
+        <div class="back_btn_container">
+        <a href="index.html#hardware" class="back_btn">< BACK</a>
+    </div>
+    </section>
+</body>
+</html>
